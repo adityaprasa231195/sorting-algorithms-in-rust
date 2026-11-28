@@ -1,0 +1,31 @@
+# Cargo build target
+target/
+
+# Binaries & build artifacts
+/bin/
+src/benchmark
+src/perf_benchmark
+*.o
+*.out
+
+# Zip packages
+*.zip
+
+# Cache & Temporary files
+__pycache__/
+.pytest_cache/
+.DS_Store
+/tmp/
+
+# Plots and generated figure assets
+/plots/
+
+# Reference materials, legacy code, and auxiliary scripts
+/01_Reference_Papers/
+/02_Technical_Documentation/
+/cpp_reference/
+/scripts/
+
+# Local logs and temporary metadata
+results/test_report.txt
+creators.json

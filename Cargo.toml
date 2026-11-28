@@ -1,0 +1,23 @@
+[package]
+name = "sorting_algorithms_research"
+version = "0.1.0"
+edition = "2021"
+authors = ["Aditya Kumar Harishankar Prasad"]
+description = "Comparative Performance Evaluation and Architectural Analysis of Sorting Algorithms in Rust"
+
+[dependencies]
+rand = "0.8.5"
+rand_chacha = "0.3.1"
+libc = "0.2"
+
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[[bin]]
+name = "benchmark"
+path = "src/bin/benchmark.rs"
