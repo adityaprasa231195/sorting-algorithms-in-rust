@@ -109,12 +109,15 @@ Outputs are written to `results/benchmark_results.csv`, `results/benchmark_summa
 ---
 
 ## 5. Key Empirical Findings
-1. **Instruction-Level Parallelism:** In Rust 1.100.0, `slice::sort_unstable` (ipnsort) achieves the highest throughput on random data (**12.64 ms at $N=1,000,000$**), propelled by branchless sorting networks achieving an IPC of **3.49** and a negligible **0.54% cache miss rate**.
-2. **Branchless Non-Comparison Throughput:** 8-pass LSD Radix Sort demonstrates strict linear scalability (**19.74 ms at $N=1,000,000$**) and an ideal **0.00% branch misprediction rate**, outperforming Merge Sort by $3.4\times$ and Heap Sort by $5.2\times$.
-3. **Adaptive Run Detection:** On presorted data, Rust's `slice::sort` (**0.23 ms**) and custom Timsort (**0.36 ms at $N=1,000,000$**) achieve up to $80\times$ speedups over Radix Sort by collapsing monotonic runs in linear time.
-4. **Cache Thrashing in Heap Sort:** Floyd's Binary Heap Sort exhibits a massive **31.65% cache miss rate** at $N=100,000$ due to non-contiguous index strides ($2i+1, 2i+2$), requiring 37.03M cycles.
-5. **Tree Sort Degeneracy:** On presorted data, unbalanced BST insertion degenerates into a singly linked list ($O(N^2)$), whereas on duplicate-heavy data with 10 keys, bounded depth allows Tree Sort to complete in **9.38 ms at $N=1,000,000$**.
+Instruction Level Parallelism: Rust 1.100.0 ipnsort in slice::sort_unstable is the algorithm which provides the greatest throughput for random data (12.64 ms at N = 1,000,000) as a result of sorting by branchless sorting networks reaching IPC of 3.49 and low cache-miss rate of 0.54%.
 
+Branchless non-comparison throughput: The 8-pass LSD Radix Sort demonstrates strict linear scalability (19.74 ms at N = 1,000,000) and a perfect 0.00% branch-misprediction rate. It surpasses Merge Sort in 3.4 times and is faster than Heap Sort 5.2 times.
+
+Adaptive Run detection: For presorted data, sorting with Rust’s slice::sort (0.23 ms) and customized Timsort (0.36 ms at N = 1,000,000) can reach 80x throughput gain for Radix Sort by detecting monotonic runs in linear time.
+
+Cache thrashing in Heap Sort: Floyd’s Binary Heap Sort shows high cache-misses (31.65%) at N = 100,000 caused by non-consecutive index offsets (2i+1, 2i+2) and requires 37.03 million cycles.
+
+Degenerate case of Tree sort: Insertion operation into unbalanced binary search tree turns into the operation on singly linked list (O(N^2)) for presorted input, while 10 keys on duplicate-rich data make depth bounded, allowing Tree sort to complete sorting process in 9.38 ms at N = 1,000,000.
 ---
 
 ## 6. Citation
