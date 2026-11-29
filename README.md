@@ -109,15 +109,15 @@ Outputs are written to `results/benchmark_results.csv`, `results/benchmark_summa
 ---
 
 ## 5. Key Empirical Findings
-Instruction Level Parallelism: Rust 1.100.0 ipnsort in slice::sort_unstable is the algorithm which provides the greatest throughput for random data (12.64 ms at N = 1,000,000) as a result of sorting by branchless sorting networks reaching IPC of 3.49 and low cache-miss rate of 0.54%.
+Instruction-Level Parallelism: For Rust 1.100.0, slice::sort_unstable (ipnsort) achieves the best throughput for randomized data (12.64 ms for N = 1,000,000) based on branchless sorting networks with the IPC of 3.49 and cache-miss ratio of 0.54%.
 
-Branchless non-comparison throughput: The 8-pass LSD Radix Sort demonstrates strict linear scalability (19.74 ms at N = 1,000,000) and a perfect 0.00% branch-misprediction rate. It surpasses Merge Sort in 3.4 times and is faster than Heap Sort 5.2 times.
+Branchless Non-Comparison Throughput: 8-pass LSD Radix Sort shows linear scaling (19.74 ms for N = 1,000,000) with an optimal 0.00% branch misprediction ratio, being 3.4× faster than Merge Sort and 5.2× faster than Heap Sort.
 
-Adaptive Run detection: For presorted data, sorting with Rust’s slice::sort (0.23 ms) and customized Timsort (0.36 ms at N = 1,000,000) can reach 80x throughput gain for Radix Sort by detecting monotonic runs in linear time.
+Adaptive Run Detection: On presorted arrays, Rust's slice::sort (0.23 ms) and Timsort (0.36 ms for N = 1,000,000) are capable of achieving speedups up to 80× compared to Radix Sort through collapsing of monotonic runs in linear time.
 
-Cache thrashing in Heap Sort: Floyd’s Binary Heap Sort shows high cache-misses (31.65%) at N = 100,000 caused by non-consecutive index offsets (2i+1, 2i+2) and requires 37.03 million cycles.
+Cache Misses in Heap Sort: Floyd's Binary Heap Sort suffers from the significant cache-miss ratio of 31.65% for N = 100,000 due to non-contiguous index strides (2i + 1, 2i + 2) and is associated with 37.03 million cycles.
 
-Degenerate case of Tree sort: Insertion operation into unbalanced binary search tree turns into the operation on singly linked list (O(N^2)) for presorted input, while 10 keys on duplicate-rich data make depth bounded, allowing Tree sort to complete sorting process in 9.38 ms at N = 1,000,000.
+Degenerate Tree Sort: On presorted data, insertion in unbalanced BST degrades into a singly linked list (O(N^2)), whereas on highly multimodal data with 10 keys, bounded depth allows Tree Sort to execute in 9.38 ms for N = 1,000,000.
 ---
 
 ## 6. Citation
